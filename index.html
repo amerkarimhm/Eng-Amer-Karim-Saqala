@@ -401,6 +401,7 @@ function drawScene(o){
   }
   function lab(x,y,txt,fill,size,anchor,rot){
     var tx=el("text",{x:x,y:y,fill:fill||"#8fa3b0","font-size":size||"10","text-anchor":anchor||"middle"});
+    tx.setAttribute("direction","rtl"); tx.style.unicodeBidi="isolate";
     if(rot) tx.setAttribute("transform","rotate(-90 "+x+" "+y+")");
     tx.textContent=txt; gLabels.appendChild(tx); return tx;
   }
