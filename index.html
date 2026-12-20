@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سقالة · حاسبة السقالات المعدنية — Eng Amer Karim</title>
+<meta name="description" content="حاسبة سقالة: عدد الطوابق والخلجان والقوائم والأفقيات، مساحة الألواح وعددها، رباطات التثبيت، وزن الحديد، والحمل على القاعدة. Eng Amer Karim">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="سقالة · حاسبة السقالات المعدنية — Eng Amer Karim">
+<meta property="og:description" content="الواجهة والارتفاع — وكام قائمة ولوح ورباط.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Saqala/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": { "@type": "Country", "name": "Egypt" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Qalyubia", "addressCountry": "EG" },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0c1014;--bg2:#121a21;--card:#16202a;--card2:#1b2833;--line:#273540;
+  --txt:#e9f0f4;--mut:#8fa3b0;--grn:#57c98b;--grn2:#8ff0b8;--amb:#f0b429;--red:#ef5b5b;--blu:#6aa9ff;
+  --r:16px;--sh:0 12px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 560px at 72% -10%,#182530 0%,var(--bg) 55%) fixed;color:var(--txt);
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em}
+a{color:var(--grn2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rgba(12,16,20,.88);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.badge{border:1px solid var(--grn);color:var(--grn2);border-radius:999px;padding:1px 9px;font-size:.74rem;letter-spacing:.5px;font-weight:700}
+.nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-size:.92rem;flex-wrap:wrap}
+.nav ul a{color:var(--mut)}.nav ul a:hover{color:var(--txt);text-decoration:none}
+.snd{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.snd[aria-pressed="true"]{color:var(--grn2);border-color:var(--grn)}
+.hero{padding:36px 0 8px}
+.hero .inner{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center}
+.kicker{color:var(--grn2);font-size:.85rem;letter-spacing:.6px;margin-bottom:6px}
+h1{font-size:clamp(1.65rem,3.3vw,2.5rem)}
+.lead{color:var(--mut);font-size:1.01rem;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:.8rem}
+.scene{position:relative;height:330px;width:100%;max-width:470px;margin-inline:auto;border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(180deg,#16222c,#0e161c 70%);overflow:hidden;box-shadow:var(--sh)}
+.scene svg{display:block;width:100%;height:100%}
+.cap{position:absolute;top:10px;right:12px;text-align:right;font-size:.7rem;color:var(--mut);line-height:1.5;pointer-events:none}
+.cap b{display:block;color:#dbe9f1;font-size:.78rem}
+.sbadge{position:absolute;left:12px;top:12px;background:rgba(87,201,139,.14);border:1px solid rgba(87,201,139,.45);color:#9ff0c4;
+  border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;direction:rtl}
+.sbadge.warn{background:rgba(239,91,91,.15);border-color:rgba(239,91,91,.5);color:#ffb4b4}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.calc{margin:24px 0 38px;padding:22px}
+.calc h2{font-size:1.2rem;margin-bottom:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.presets button{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;transition:.18s}
+.presets button:hover{border-color:var(--grn);color:var(--grn2)}
+.presets button.cmp{border-style:dashed;opacity:.8}
+.presets button.on{background:rgba(87,201,139,.15);border-color:var(--grn);color:var(--grn2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 22px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:.88rem;color:var(--mut)}
+.f .row{display:flex;align-items:center;gap:10px}
+.f input[type=number],.f select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 10px;font:inherit;font-size:.95rem;width:100%}
+.f input[type=range]{width:100%;accent-color:var(--grn)}
+.f .val{min-width:92px;text-align:left;font-weight:700;color:var(--grn2);direction:ltr}
+.hint{font-size:.76rem;color:#728896}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.kpi .k{font-size:.77rem;color:var(--mut)}
+.kpi .v{font-size:1.2rem;font-weight:800;color:var(--grn2);margin-top:2px}
+.kpi .u{font-size:.74rem;color:var(--mut);font-weight:400}
+.kpi.hero-k{border-color:rgba(240,180,41,.55);background:rgba(240,180,41,.08)}
+.kpi.hero-k .v{color:var(--amb)}
+.note{margin-top:14px;border-right:3px solid var(--grn);background:rgba(87,201,139,.07);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.88rem;color:#cfe0e9}
+.note.warn{border-color:var(--red);background:rgba(239,91,91,.09);color:#ffc9c9}
+section.blk{padding:32px 0;border-top:1px solid var(--line)}
+section.blk h2{font-size:1.28rem}
+.muted{color:var(--mut)}
+table.dt{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:10px}
+table.dt th,table.dt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+table.dt th{color:var(--mut);font-size:.8rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
+.steps li{counter-increment:s;position:relative;padding-right:44px;font-size:.93rem;color:#cfdde6}
+.steps li::before{content:counter(s);position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:rgba(87,201,139,.14);
+  border:1px solid var(--grn);color:var(--grn2);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;margin-top:18px;font-size:.86rem;color:var(--mut)}
+.finner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){
+  .hero .inner{grid-template-columns:1fr;gap:20px}
+  .scene{height:310px;width:100%;max-width:430px;margin-inline:auto}
+  .cap{display:none}
+  .nav ul{display:none}
+  .grid{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr 1fr}
+  .calc{padding:16px}
+}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+
+.scene .wv{animation:pulse 2.4s ease-out infinite}
+.scene .wv.b{animation-delay:.8s}.scene .wv.c{animation-delay:1.6s}
+@keyframes pulse{0%{opacity:.15;transform:scale(.92)}45%{opacity:.85}100%{opacity:0;transform:scale(1.12)}}
+.scene svg .wv{transform-origin:60px 150px}
+.chart{width:100%;height:auto;display:block;margin-top:10px}
+.chart text{font-size:9px;fill:#8fa3b0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Eng Amer Karim</div>
+    <ul>
+      <li><a href="#calc">الحاسبة</a></li>
+      <li><a href="docs.html">التوثيق</a></li>
+      <li><a href="#parts">الكميات</a></li>
+      <li><a href="#method">طريقة الحساب</a></li>
+      <li><a href="#faq">أسئلة شائعة</a></li>
+    </ul>
+    <button class="snd" id="sndBtn" aria-pressed="false" type="button">الصوت: مقفول</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="inner">
+      <div>
+        <div class="kicker">مدني · تنفيذ وسلامة</div>
+        <h1>سقالة — حاسبة السقالات المعدنية</h1>
+        <p class="lead">اكتب طول الواجهة وارتفاعها، والحاسبة تطلع عدد الطوابق والخلجان، وعدد القوائم والأفقيات، ومساحة الألواح وعددها، وعدد رباطات التثبيت في الحائط، ووزن الحديد، والحمل اللي بينزل على كل قائمة.</p>
+        <div class="chips">
+          <span class="chip">الطوابق والخلجان</span>
+          <span class="chip">القوائم والأفقيات</span>
+          <span class="chip">الألواح</span>
+          <span class="chip">الرباطات والحمل</span>
+        </div>
+      </div>
+
+      <div class="scene" id="scene" aria-label="واجهة مبنى بسقالة معدنية بقوائم وأفقيات وألواح">
+        <svg id="svg" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid meet" role="img">
+          <defs>
+            <linearGradient id="gWallB" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#33454f"/><stop offset="1" stop-color="#22323c"/>
+            </linearGradient>
+            <linearGradient id="gSky6" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#101a22"/><stop offset="1" stop-color="#0c1218"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="460" height="320" fill="url(#gSky6)"/>
+          <g id="gWall"></g>
+          <g id="gScaf"></g>
+          <g id="gDims"></g>
+          <g id="gLabels"></g>
+        </svg>
+        <div class="cap"><b>واجهة</b>الرسم بمقياس تخطيطي</div>
+        <div class="sbadge" id="sbadge">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel calc" id="calc">
+    <h2>بيانات الواجهة</h2>
+    <div class="presets" id="presets">
+      <button type="button" data-p="villa">واجهة فيلا</button>
+      <button type="button" data-p="building">واجهة عمارة</button>
+      <button type="button" data-p="floor">تشطيب دور</button>
+      <button type="button" data-p="tower">برج ٣٠ م</button>
+    </div>
+
+    <div class="grid">
+      <div class="f">
+        <label for="len">طول الواجهة — م</label>
+        <div class="row"><input type="range" id="len" min="2" max="60" step="0.5" value="20"><input type="number" id="lenN" min="2" max="60" step="0.5" value="20"><span class="val" id="lenV">٢٠٫٠</span></div>
+      </div>
+      <div class="f">
+        <label for="hgt">ارتفاع الواجهة — م</label>
+        <div class="row"><input type="range" id="hgt" min="2" max="40" step="0.5" value="9"><input type="number" id="hgtN" min="2" max="40" step="0.5" value="9"><span class="val" id="hgtV">٩٫٠</span></div>
+      </div>
+
+      <div class="f">
+        <label for="bay">عرض الخليج — م</label>
+        <div class="row"><input type="range" id="bay" min="1.2" max="3.2" step="0.1" value="2.4"><input type="number" id="bayN" min="1.2" max="3.2" step="0.1" value="2.4"><span class="val" id="bayV">٢٫٤٠</span></div>
+        <span class="hint">المعتاد ٢٫٤–٣ م. الخليج الأوسع = حديد أقل.</span>
+      </div>
+      <div class="f">
+        <label for="lift">ارتفاع الطابق — م</label>
+        <div class="row"><input type="range" id="lift" min="1.6" max="2.2" step="0.1" value="2"><input type="number" id="liftN" min="1.6" max="2.2" step="0.1" value="2"><span class="val" id="liftV">٢٫٠٠</span></div>
+        <span class="hint">الحد الآمن ٢ م للطابق الواحد.</span>
+      </div>
+
+      <div class="f">
+        <label for="deck">عرض سطح الشغل — م</label>
+        <div class="row"><input type="range" id="deck" min="0.4" max="1.2" step="0.05" value="0.7"><input type="number" id="deckN" min="0.4" max="1.2" step="0.05" value="0.7"><span class="val" id="deckV">٠٫٧٠</span></div>
+        <span class="hint">عرض الألواح في الطابق.</span>
+      </div>
+      <div class="f">
+        <label for="load">الحمل الحيّ التصميمي — كجم/م²</label>
+        <div class="row"><input type="range" id="load" min="75" max="400" step="25" value="300"><input type="number" id="loadN" min="75" max="400" step="25" value="300"><span class="val" id="loadV">٣٠٠</span></div>
+        <span class="hint">تشطيب خفيف ١٥٠ · بناء وطوب ٣٠٠ · أحمال ثقيلة ٤٠٠.</span>
+      </div>
+    </div>
+
+    <div class="res" id="res">
+      <div class="kpi hero-k"><div class="k">الطوابق × الخلجان</div><div class="v" id="oGrid" style="font-size:1.05rem">—</div></div>
+      <div class="kpi"><div class="k">عدد القوائم</div><div class="v" id="oStd">—<span class="u"> قائمة</span></div></div>
+      <div class="kpi"><div class="k">الأفقيات</div><div class="v" id="oLed">—<span class="u"> قطعة</span></div></div>
+      <div class="kpi"><div class="k">مساحة الألواح</div><div class="v" id="oPlA">—<span class="u"> م²</span></div></div>
+      <div class="kpi"><div class="k">عدد الألواح</div><div class="v" id="oPl">—<span class="u"> لوح</span></div></div>
+      <div class="kpi"><div class="k">رباطات التثبيت</div><div class="v" id="oTie">—<span class="u"> رباط</span></div></div>
+      <div class="kpi"><div class="k">وزن الحديد</div><div class="v" id="oW">—<span class="u"> طن</span></div></div>
+      <div class="kpi"><div class="k">الحمل على القائمة</div><div class="v" id="oPer">—<span class="u"> كجم</span></div></div>
+    </div>
+    <div class="note" id="note">الحساب تقديري للكميات: عدد العناصر من الشبكة، والوزن من أطوال الحديد، والحمل من مساحة الشغل والحمل الحيّ. تصميم السقالة وحساب الاتزان والرياح مسؤولية مهندس تنفيذ معتمد.</div>
+  </section>
+
+  <section class="blk" id="parts">
+    <h2>تفصيل الكميات</h2>
+    <p class="muted">كل سطر معادلة تقدر تراجعها: أطوال الحديد بالوزن النوعي لكل نوع، وعدد الألواح من مساحة الشغل، والرباطات من شبكة ٤×٤ م.</p>
+    <div class="panel" style="padding:6px 14px 14px">
+      <table class="dt" id="partsTbl">
+        <thead><tr><th>البند</th><th>القيمة</th><th>المعادلة</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="blk" id="method">
+    <h2>إزاي بنحسب</h2>
+    <ol class="steps">
+      <li><b>الخلجان:</b> طول الواجهة ÷ عرض الخليج، ومقرّب لفوق.</li>
+      <li><b>الطوابق:</b> ارتفاع الواجهة ÷ ارتفاع الطابق، ومقرّب لفوق.</li>
+      <li><b>القوائم:</b> صفّين (أمامي وخلفي) × (عدد الخلجان + ١)، بارتفاع الواجهة الكامل.</li>
+      <li><b>الأفقيات:</b> أفقية أمامية وخلفية لكل خليج في كل طابق، وعرضيات (transoms) عند كل قائمة.</li>
+      <li><b>الألواح:</b> عدد الخلجان × عرض الخليج × عرض سطح الشغل × عدد الطوابق، وعدد الألواح = المساحة ÷ ٠٫٧٥ م² (لوح ٢٥ سم × ٣ م).</li>
+      <li><b>الرباطات:</b> شبكة ٤ م أفقياً × ٤ م رأسياً — (طول الواجهة ÷ ٤) × (الارتفاع ÷ ٤).</li>
+      <li><b>الوزن:</b> القوائم ٤٫٥ كجم/م، الأفقيات ٣٫٥ كجم/م، العرضيات ٣ كجم/م.</li>
+      <li><b>الحمل على القائمة:</b> (وزن الحديد + الحمل الحيّ) ÷ عدد القوائم.</li>
+    </ol>
+  </section>
+
+  <section class="blk" id="faq">
+    <h2>أسئلة شائعة</h2>
+    <details><summary>ليه الطابق ٢ متر بالظبط؟</summary><p>لأن الشغل على ارتفاع أعلى من كده بيحتاج حماية إضافية وسقالة داخلية. ٢ م هي الارتفاع اللي بيسمح بالحركة والشغل مع ألواح ودرابزين.</p></details>
+    <details><summary>الرباطات ليه كل ٤ متر؟</summary><p>الرباط بيمنع السقالة إنها تنفصل عن الحائط أو تقع للخارج. كل ما الارتفاع يزيد، الرباطات بتزيد أهميتها، والمسافة القياسية ٤ م أفقياً و٤ م رأسياً في أبسط الحالات.</p></details>
+    <details><summary>الحمل على القائمة رقم كبير — طبيعي؟</summary><p>أيوه. الحمل الحيّ (عمال ومواد) هو الأكبر، والسقالة بتوزّعه على القوائم. الرقم ده هو اللي بيتقارن بقدرة القائمة وقدرة الأرض تحتها.</p></details>
+    <details><summary>ينفع أستخدم ألواح خشب بدل المعدن؟</summary><p>الألواح الخشبية مقبولة لو مطابقة للسماكة والتحمّل، لكن الهياكل المعدنية هي الأساس. الألواح التالفة أو المشروخة بتتشال من الشغل فوراً.</p></details>
+    <details><summary>الحساب ده يشمل الرياح؟</summary><p>لأ. السقالات العالية أو المفتوحة معرّضة للرياح، وده حساب إنشائي منفصل بمعاملات أمان ورباطات إضافية. الحاسبة هنا للكميات والتخطيط.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap finner">
+    <div>Eng Amer Karim — حاسبة السقالات المعدنية</div>
+    <div>
+      <a href="docs.html">التوثيق</a> ·
+      <a href="https://eng-amer-karim.vercel.app/">الموقع</a> ·
+      <a href="https://cv-amer.vercel.app/">السيرة الذاتية</a> ·
+      <a href="https://github.com/amerkarimhm">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var LAT="0123456789";var AR="٠١٢٣٤٥٦٧٨٩";
+function ar(v,d){ if(v===null||v===undefined||isNaN(v)) return "—";
+  var s=Number(v).toFixed(d===undefined?1:d); var neg=s.charAt(0)==="-"; if(neg) s=s.slice(1);
+  var out=""; for(var i=0;i<s.length;i++){var c=s.charAt(i); var k=LAT.indexOf(c); out += (k>=0? AR.charAt(k) : (c==="."? "٫":c));}
+  return (neg?"−":"")+out; }
+function el(t,a){var e=document.createElementNS("http://www.w3.org/2000/svg",t); for(var k in a) e.setAttribute(k,a[k]); return e;}
+function $(id){return document.getElementById(id);}
+function num(id){var v=parseFloat($(id).value); return isNaN(v)?0:v;}
+
+function clampVal(id,dec){
+  var e=$(id), mn=parseFloat(e.min), mx=parseFloat(e.max), v=parseFloat(e.value);
+  if(!isFinite(v)) v=isFinite(mn)?mn:0;
+  if(isFinite(mn)&&v<mn) v=mn;
+  if(isFinite(mx)&&v>mx) v=mx;
+  e.value=v;
+  var rid=id.replace(/N$/,""), r=$(rid);
+  if(r&&r!==e&&r.type==="range") r.value=v;
+  var vv=$(rid+"V"); if(vv) vv.textContent=ar(v,dec);
+  return v;
+}
+function compute(){
+  var L=clampVal("lenN",1), H=clampVal("hgtN",1), bay=Math.max(0.5,clampVal("bayN",1)), lift=Math.max(0.8,clampVal("liftN",1));
+  var deck=clampVal("deckN",2), live=clampVal("loadN",0);
+  var bays=Math.ceil(L/bay), lifts=Math.ceil(H/lift);
+  var std=2*(bays+1);
+  var stdLen=std*H;
+  var ledCount=2*bays*lifts;
+  var ledLen=ledCount*bay;
+  var trsCount=2*(bays+1)*lifts;
+  var trsLen=trsCount*deck;
+  var plankA=bays*bay*deck*lifts;
+  var planks=Math.ceil(plankA/0.75);
+  var ties=Math.ceil(L/4)*Math.ceil(H/4);
+  var wStd=stdLen*4.5, wLed=ledLen*3.5, wTrs=trsLen*3;
+  var steel=wStd+wLed+wTrs;
+  var deckAreaLift=planks>0? (bays*bay*deck) : 0;
+  var liveLoad=deckAreaLift*live;
+  var perStd=(steel+liveLoad)/std;
+  var o={deckAreaLift:deckAreaLift,L:L,H:H,bay:bay,lift:lift,deck:deck,live:live,bays:bays,lifts:lifts,std:std,stdLen:stdLen,
+    ledCount:ledCount,ledLen:ledLen,trsCount:trsCount,trsLen:trsLen,plankA:plankA,planks:planks,ties:ties,
+    wStd:wStd,wLed:wLed,wTrs:wTrs,steel:steel,liveLoad:liveLoad,perStd:perStd};
+  window.__saqala=o;
+
+  $("oGrid").textContent=ar(lifts,0)+" طابق × "+ar(bays,0)+" خليج";
+  $("oStd").innerHTML=ar(std,0)+'<span class="u"> قائمة</span>';
+  $("oLed").innerHTML=ar(ledCount+trsCount,0)+'<span class="u"> قطعة</span>';
+  $("oPlA").innerHTML=ar(plankA,1)+'<span class="u"> م²</span>';
+  $("oPl").innerHTML=ar(planks,0)+'<span class="u"> لوح</span>';
+  $("oTie").innerHTML=ar(ties,0)+'<span class="u"> رباط</span>';
+  $("oW").innerHTML=ar(steel/1000,2)+'<span class="u"> طن</span>';
+  $("oPer").innerHTML=ar(perStd,0)+'<span class="u"> كجم</span>';
+  var st=$("oState"), note=$("note");
+  if(st){ st.textContent="سليم"; st.style.color="#8ff0b8"; }
+  note.className="note";
+  note.textContent="الشبكة "+ar(lifts,0)+" طابق × "+ar(bays,0)+" خليج. الحديد "+ar(steel/1000,2)+" طن، والحمل الحيّ على طابق الشغل "+ar(liveLoad/1000,1)+" طن، يعني "+ar(perStd,0)+" كجم على كل قائمة من "+ar(std,0)+" قائمة.";
+  $("sbadge").className="sbadge";
+  $("sbadge").textContent=ar(lifts,0)+"×"+ar(bays,0)+" · "+ar(steel/1000,1)+" طن";
+  drawScene(o);
+  drawTable(o);
+}
+
+var gWall=$("gWall"), gScaf=$("gScaf"), gDims=$("gDims"), gLabels=$("gLabels");
+function drawScene(o){
+  gWall.textContent=""; gScaf.textContent=""; gDims.textContent=""; gLabels.textContent="";
+  var x0=56, x1=296, topY=46, botY=282;
+  gWall.appendChild(el("rect",{x:x0,y:topY,width:x1-x0,height:botY-topY,fill:"url(#gWallB)",stroke:"#3d5563","stroke-width":"1"}));
+  for(var f=1;f<6;f++){
+    gWall.appendChild(el("line",{x1:x0,y1:topY+f*(botY-topY)/6,x2:x1,y2:topY+f*(botY-topY)/6,stroke:"#2b3a44","stroke-width":"1"}));
+  }
+  var scafX=x1+16, scafW=112;
+  var lifts=Math.max(1,o.lifts), bays=Math.max(1,o.bays);
+  var lh=(botY-topY)/Math.max(lifts,1), bw=scafW/Math.max(bays,1);
+  for(var i=0;i<=bays;i++){
+    var px=scafX+i*bw;
+    var m=el("line",{x1:px,y1:topY,x2:px,y2:botY,stroke:"#8fa3b0","stroke-width":"2.2"});
+    if(i%2===0) m.setAttribute("class","mem");
+    gScaf.appendChild(m);
+  }
+  for(var j=0;j<=lifts;j++){
+    var ly=topY+j*lh;
+    gScaf.appendChild(el("line",{x1:scafX,y1:ly,x2:scafX+scafW,y2:ly,stroke:"#8fa3b0","stroke-width":"1.8"}));
+    if(j<lifts){
+      gScaf.appendChild(el("rect",{x:scafX+2,y:ly+3,width:scafW-4,height:4,fill:"#c9a35e",opacity:".85"}));
+    }
+  }
+  for(var t=0;t<3;t++){
+    var ty=topY+(t+0.5)*(botY-topY)/3;
+    gScaf.appendChild(el("rect",{x:x1-2,y:ty-3,width:18,height:6,rx:2,fill:"#57c98b",opacity:".9"}));
+  }
+  function lab(x,y,txt,fill,size,anchor,rot){
+    var tx=el("text",{x:x,y:y,fill:fill||"#8fa3b0","font-size":size||"10","text-anchor":anchor||"middle"});
+    if(rot) tx.setAttribute("transform","rotate(-90 "+x+" "+y+")");
+    tx.textContent=txt; gLabels.appendChild(tx); return tx;
+  }
+  lab(230, 28, ar(o.lifts,0)+" طابق × "+ar(o.bays,0)+" خليج · "+ar(o.planks,0)+" لوح","#ffd08a","11");
+  lab(scafX+scafW/2, botY+20, ar(o.steel/1000,2)+" طن حديد · "+ar(o.ties,0)+" رباط","#dbe9f1","10.5");
+  var dx=x0-16;
+  gDims.appendChild(el("line",{x1:dx,y1:topY,x2:dx,y2:botY,stroke:"#6aa9ff","stroke-width":"1"}));
+  gDims.appendChild(el("line",{x1:dx-4,y1:topY,x2:dx+4,y2:topY,stroke:"#6aa9ff","stroke-width":"1"}));
+  gDims.appendChild(el("line",{x1:dx-4,y1:botY,x2:dx+4,y2:botY,stroke:"#6aa9ff","stroke-width":"1"}));
+  lab(dx-8,(topY+botY)/2, ar(o.H,1)+" م","#9fc7ff","10","middle",true);
+}
+
+function drawTable(o){
+  var tb=$("partsTbl").querySelector("tbody"); tb.textContent="";
+  var rows=[
+    ["عدد الخلجان", ar(o.bays,0), "طول الواجهة "+ar(o.L,1)+" ÷ "+ar(o.bay,2)+" (تقريب لفوق)"],
+    ["عدد الطوابق", ar(o.lifts,0), ar(o.H,1)+" ÷ "+ar(o.lift,2)+" (تقريب لفوق)"],
+    ["القوائم", ar(o.std,0)+" قائمة", "٢ × ("+ar(o.bays,0)+" + ١) بارتفاع "+ar(o.H,1)+" م"],
+    ["طول القوائم (إجمالي)", ar(o.stdLen,0)+" م", ar(o.std,0)+" × "+ar(o.H,1)+" م — القائمة بطول ارتفاع السقالة"],
+    ["الأفقيات الطولية", ar(o.ledCount,0)+" قطعة (إجمالي "+ar(o.ledLen,0)+" م)", "٢ × "+ar(o.bays,0)+" × "+ar(o.lifts,0)+" — طول القطعة = الخليج "+ar(o.bay,2)+" م"],
+    ["العرضيات", ar(o.trsCount,0)+" قطعة (إجمالي "+ar(o.trsLen,0)+" م)", "٢ × ("+ar(o.bays,0)+"+١) × "+ar(o.lifts,0)+" — طول القطعة = عرض سطح الشغل "+ar(o.deck,2)+" م"],
+    ["مساحة الألواح", ar(o.plankA,2)+" م²", ar(o.bays,0)+" × "+ar(o.bay,2)+" × "+ar(o.deck,2)+" × "+ar(o.lifts,0)],
+    ["عدد الألواح", ar(o.planks,0)+" لوح", "المساحة ÷ ٠٫٧٥ م² للوح"],
+    ["رباطات التثبيت", ar(o.ties,0)+" رباط", "("+ar(o.L,1)+"÷٤) لفوق × ("+ar(o.H,1)+"÷٤) لفوق = "+ar(Math.ceil(o.L/4),0)+" مواضع طول × "+ar(Math.ceil(o.H/4),0)+" مناسيب"],
+    ["وزن القوائم", ar(o.wStd,0)+" كجم", "إجمالي "+ar(o.stdLen,0)+" م × ٤٫٥ كجم/م"],
+    ["وزن الأفقيات", ar(o.wLed,0)+" كجم", "إجمالي "+ar(o.ledLen,0)+" م × ٣٫٥ كجم/م"],
+    ["وزن العرضيات", ar(o.wTrs,0)+" كجم", "إجمالي "+ar(o.trsLen,0)+" م × ٣ كجم/م"],
+    ["وزن الحديد الكلي", ar(o.steel/1000,2)+" طن", "مجموع الأوزان"],
+    ["الحمل الحيّ (طابق شغل واحد)", ar(o.liveLoad/1000,2)+" طن", ar(o.deckAreaLift,2)+" م² × "+ar(o.live,0)+" كجم/م²"],
+    ["الحمل على القائمة", ar(o.perStd,0)+" كجم", "(الحديد + الحمل الحيّ) ÷ "+ar(o.std,0)]
+  ];
+  rows.forEach(function(r){
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+r[0]+"</td><td><b>"+r[1]+"</b></td><td class='muted'>"+r[2]+"</td>";
+    tb.appendChild(tr);
+  });
+}
+
+var snd=false, actx=null;
+function beep(f,dur,vol){ if(!snd) return;
+  try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=actx.createOscillator(), g=actx.createGain(); o.type="sine"; o.frequency.value=f; g.gain.value=vol||0.05;
+    o.connect(g); g.connect(actx.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime+(dur||0.09));
+    o.stop(actx.currentTime+(dur||0.09)); }catch(e){} }
+
+function pair(rid,nid,vid,dec){
+  var r=$(rid), n=$(nid), v=$(vid);
+  function set(val){
+    val=Math.max(parseFloat(r.min), Math.min(parseFloat(r.max), val));
+    r.value=val; n.value=val; if(v) v.textContent=ar(val,dec);
+    compute();
+  }
+  r.addEventListener("input",function(){ set(parseFloat(r.value)); });
+  n.addEventListener("input",function(){ set(parseFloat(n.value)||0); });
+}
+pair("len","lenN","lenV",1); pair("hgt","hgtN","hgtV",1); pair("bay","bayN","bayV",2);
+pair("lift","liftN","liftV",2); pair("deck","deckN","deckV",2); pair("load","loadN","loadV",0);
+
+var PRESETS={
+  villa:{len:12,hgt:6,bay:2.4,lift:2,deck:0.7,load:300},
+  building:{len:20,hgt:9,bay:2.4,lift:2,deck:0.7,load:300},
+  floor:{len:15,hgt:3.5,bay:2.5,lift:1.8,deck:0.6,load:150},
+  tower:{len:30,hgt:30,bay:3,lift:2,deck:0.7,load:300}
+};
+Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(b){
+  b.addEventListener("click",function(){
+    var p=PRESETS[b.getAttribute("data-p")]; if(!p) return;
+    Array.prototype.forEach.call(document.querySelectorAll("#presets button"),function(x){x.classList.remove("on");});
+    b.classList.add("on");
+    Object.keys(p).forEach(function(k){
+      $(k).value=p[k]; $(k+"N").value=p[k];
+      var v=$(k+"V"); if(v) v.textContent=ar(p[k],(k==="bay"||k==="lift"||k==="deck")?2:1);
+    });
+    compute(); beep(620,.1,.05);
+  });
+});
+$("sndBtn").addEventListener("click",function(){
+  snd=!snd; this.setAttribute("aria-pressed", snd?"true":"false");
+  this.textContent=snd?"الصوت: مفتوح":"الصوت: مقفول"; if(snd) beep(440,.1,.05);
+});
+document.querySelectorAll("#presets button")[0].classList.add("on");
+compute();
+})();
+</script>
+</body>
+</html>
